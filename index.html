@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+
+  <!-- Primary Meta Tags -->
+  <title>Glintdesk</title>
+  <meta name="title" content="Glintdesk - Control Your PC from Mobile. Free Forever."/>
+  <meta name="description" content="Access your PC from anywhere using your mobile device. Perfect for work and gaming. 100% free, no subscriptions, no hidden fees."/>
+  <meta name="keywords" content="remote desktop, mobile control, PC remote access, remote gaming, work from home, remote desktop app, free remote desktop, Glintdesk"/>
+  <meta name="author" content="Towardway Intelligence Computing"/>
+  <meta name="robots" content="index, follow"/>
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#097EF9"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://glintdesk.com/"/>
+  <meta property="og:title" content="Glintdesk - Control Your PC from Mobile. Free Forever."/>
+  <meta property="og:description" content="Access your PC from anywhere using your mobile device. Perfect for work and gaming. 100% free, no subscriptions, no hidden fees."/>
+  <meta property="og:image" content="https://glintdesk.com/images/og-image.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:site_name" content="Glintdesk"/>
+  <meta property="og:locale" content="en_US"/>
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:url" content="https://glintdesk.com/"/>
+  <meta name="twitter:title" content="Glintdesk - Control Your PC from Mobile. Free Forever."/>
+  <meta name="twitter:description" content="Access your PC from anywhere using your mobile device. Perfect for work and gaming. 100% free, no subscriptions, no hidden fees."/>
+  <meta name="twitter:image" content="https://glintdesk.com/images/twitter-card.png"/>
+
+  <!-- Favicon - Using Logo SVG -->
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg"/>
+  <link rel="apple-touch-icon" href="/images/logo-180.png"/>
+  <link rel="manifest" href="/manifest.json"/>
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://glintdesk.com/"/>
+
+  <!-- Performance Optimization -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Glintdesk",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": ["Windows 10+", "Android 8+"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Access your PC from anywhere using your mobile device. Perfect for work and gaming. 100% free, no subscriptions, no hidden fees.",
+    "softwareVersion": "2.0.1-beta",
+    "author": {
+      "@type": "Organization",
+      "name": "Towardway Intelligence Computing",
+      "url": "https://glintdesk.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Towardway Intelligence Computing",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://glintdesk.com/images/logo.png"
+      }
+    }
+  }
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #000000;
+      --near-black: #1d1d1f;
+      --gray: #6e6e73;
+      --light-gray: #f5f5f7;
+      --white: #ffffff;
+      --blue: #097EF9;
+      --blue-hover: #0990FF;
+      --blue-light: #E8F4FF;
+      --spacing-xs: 8px;
+      --spacing-sm: 16px;
+      --spacing-md: 24px;
+      --spacing-lg: 40px;
+      --spacing-xl: 64px;
+      --spacing-xxl: 96px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: #fafbfc;
+      color: var(--near-black);
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Dynamic background layers */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+    }
+
+    .bg-orb-1 {
+      width: 600px;
+      height: 600px;
+      background: linear-gradient(135deg, #097EF9 0%, #09A5F9 100%);
+      top: -200px;
+      right: -100px;
+      animation: float-1 15s ease-in-out infinite, pulse-1 8s ease-in-out infinite;
+    }
+
+    .bg-orb-2 {
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(135deg, #09A5F9 0%, #097EF9 100%);
+      bottom: -200px;
+      left: -100px;
+      animation: float-2 18s ease-in-out infinite, pulse-2 10s ease-in-out infinite;
+      animation-delay: -6s, -3s;
+    }
+
+    .bg-orb-3 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #097EF9 0%, #09A5F9 100%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: float-3 12s ease-in-out infinite, breathe 6s ease-in-out infinite;
+      animation-delay: -4s, -2s;
+    }
+
+    @keyframes float-1 {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-150px, 80px); }
+      50% { transform: translate(-80px, 180px); }
+      75% { transform: translate(100px, 100px); }
+    }
+
+    @keyframes float-2 {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(120px, -120px); }
+      66% { transform: translate(-80px, -80px); }
+    }
+
+    @keyframes float-3 {
+      0%, 100% { transform: translate(-50%, -50%) translate(0, 0); }
+      33% { transform: translate(-50%, -50%) translate(100px, -80px); }
+      66% { transform: translate(-50%, -50%) translate(-100px, 80px); }
+    }
+
+    @keyframes pulse-1 {
+      0%, 100% { opacity: 0.12; }
+      50% { opacity: 0.18; }
+    }
+
+    @keyframes pulse-2 {
+      0%, 100% { opacity: 0.15; }
+      50% { opacity: 0.22; }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.1; filter: blur(120px); }
+      50% { opacity: 0.2; filter: blur(100px); }
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--near-black);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links > li {
+      position: relative;
+    }
+
+    .nav-links a {
+      color: var(--near-black);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0.8;
+      transition: all 0.2s ease;
+      display: block;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      background: rgba(9, 126, 249, 0.08);
+    }
+
+    .nav-download-btn {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      opacity: 1 !important;
+    }
+
+    .nav-download-btn:hover {
+      background: var(--blue-hover) !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 60px;
+      padding: clamp(80px, 15vh, 160px) 24px clamp(60px, 12vh, 100px);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--blue-light);
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--blue);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(40px, 8vw, 72px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--near-black);
+      margin: 0 auto 20px;
+      max-width: 800px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 2.5vw, 22px);
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--gray);
+      margin: 0 auto 48px;
+      max-width: 560px;
+    }
+
+    /* Hero Download Section */
+    .hero-downloads {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .download-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 28px;
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 14px;
+      color: var(--near-black);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      min-width: 200px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .download-btn:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 24px rgba(9, 126, 249, 0.15);
+      transform: translateY(-3px);
+    }
+
+    .download-btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+
+    .download-btn-primary:hover {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+    }
+
+    .download-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .download-text {
+      text-align: left;
+    }
+
+    .download-platform {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .download-version {
+      font-size: 13px;
+      opacity: 0.7;
+      line-height: 1.3;
+    }
+
+    .download-note {
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    /* Product Showcase Section */
+    .showcase {
+      padding: clamp(60px, 10vh, 100px) 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .showcase-header {
+      text-align: center;
+      margin-bottom: clamp(40px, 6vh, 60px);
+    }
+
+    .showcase-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--near-black);
+      margin-bottom: 12px;
+    }
+
+    .showcase-subtitle {
+      font-size: clamp(15px, 2vw, 17px);
+      color: var(--gray);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .showcase-item {
+      position: relative;
+    }
+
+    .showcase-item-pc {
+      background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 16px;
+      padding: 20px 20px 0;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .showcase-item-pc img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px 8px 0 0;
+      display: block;
+    }
+
+    .showcase-item-mobile {
+      display: flex;
+      justify-content: center;
+    }
+
+    .showcase-item-mobile img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .showcase-label {
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--white);
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+    }
+
+    .showcase-item-mobile .showcase-label {
+      bottom: -16px;
+    }
+
+    /* Showcase slide-in animations */
+    .showcase-item {
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .showcase-item-pc {
+      transform: translateX(-60px);
+    }
+
+    .showcase-item-mobile {
+      transform: translateX(60px);
+    }
+
+    .showcase-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .showcase-item-mobile.visible {
+      transition-delay: 0.15s;
+    }
+
+    @media (max-width: 768px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .showcase-item-pc {
+        padding: 12px 12px 0;
+        transform: translateY(40px);
+      }
+
+      .showcase-item-mobile {
+        transform: translateY(40px);
+      }
+
+      .showcase-item-mobile img {
+        max-width: 220px;
+      }
+    }
+
+    /* Section Styles */
+    .section {
+      padding: clamp(80px, 12vh, 140px) 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: clamp(48px, 8vh, 72px);
+    }
+
+    .section-title {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--near-black);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: clamp(16px, 2vw, 18px);
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(9, 126, 249, 0.2);
+      box-shadow: 0 12px 40px rgba(9, 126, 249, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--blue);
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--near-black);
+      margin-bottom: 12px;
+    }
+
+    .feature-description {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--gray);
+    }
+
+    /* Use Cases */
+    .use-cases {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .use-case-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 48px 40px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .use-case-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    .use-case-title {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--near-black);
+      margin-bottom: 20px;
+    }
+
+    .use-case-description {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+
+    .use-case-features {
+      list-style: none;
+    }
+
+    .use-case-features li {
+      font-size: 15px;
+      color: var(--gray);
+      padding: 8px 0 8px 28px;
+      position: relative;
+    }
+
+    .use-case-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* Steps Section */
+    .steps-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .step-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      flex: 1;
+      min-width: 280px;
+      max-width: 340px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .step-number {
+      width: 52px;
+      height: 52px;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 auto 20px;
+    }
+
+    .step-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--near-black);
+      margin-bottom: 12px;
+    }
+
+    .step-description {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--gray);
+    }
+
+    .step-arrow {
+      font-size: 28px;
+      color: var(--gray);
+      align-self: center;
+      opacity: 0.4;
+    }
+
+    /* Specs Grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin-top: 64px;
+      padding: 36px;
+      background: rgba(9, 126, 249, 0.04);
+      border-radius: 20px;
+    }
+
+    .spec-item {
+      text-align: center;
+    }
+
+    .spec-label {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 4px;
+    }
+
+    .spec-value {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--near-black);
+    }
+
+    /* FAQ Section */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 22px 24px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--near-black);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 24px 22px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--gray);
+    }
+
+    .faq-answer a {
+      color: var(--blue);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--near-black);
+      color: var(--white);
+      padding: 72px 24px 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {
+      max-width: 320px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    .footer-logo-text {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+    }
+
+    .footer-company {
+      font-size: 12px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .footer-section h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      margin-bottom: 12px;
+    }
+
+    .footer-section a {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-legal {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn svg {
+      width: 24px;
+      height: 24px;
+      color: var(--near-black);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 999;
+      padding: 80px 24px 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-close svg {
+      width: 28px;
+      height: 28px;
+      color: var(--near-black);
+    }
+
+    .mobile-menu-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-menu-links a {
+      display: block;
+      padding: 16px 20px;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--near-black);
+      text-decoration: none;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+    }
+
+    .mobile-menu-links a:hover {
+      background: rgba(9, 126, 249, 0.08);
+    }
+
+    .mobile-menu-links .mobile-download-btn {
+      background: var(--blue);
+      color: var(--white);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .mobile-menu-links .mobile-download-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu {
+        display: block;
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 968px) {
+      .use-cases {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero {
+        padding: 60px 20px 40px;
+      }
+
+      .hero-title {
+        font-size: 36px;
+      }
+
+      .download-row {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .download-btn {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .step-arrow {
+        display: none;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dynamic Background -->
+  <div class="bg-layer">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation">
+    <div class="nav-container">
+      <a href="#" class="logo" aria-label="Glintdesk">
+        <!-- Logo SVG -->
+        <svg class="logo-icon" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient x1="0" y1="0" x2="1" y2="1" id="logo-gradient">
+              <stop offset="0%" stop-color="#097EF9"/>
+              <stop offset="100%" stop-color="#09A5F9"/>
+            </linearGradient>
+          </defs>
+          <rect width="1024" height="1024" rx="200" fill="url(#logo-gradient)"/>
+          <path d="M671.59518,377.05145C632.11682,330.35262,573.8360299999999,303,512,303C396.57248000000004,303,303,396.57248000000004,303,512C303,627.42752,396.57248000000004,721,512,721C520.06476,721,528.11841,720.5332,536.12073,719.60345C545.15543,718.55377,554.13013,722.97784,558.05029,731.18518L598.92191,816.75464C604.21759,827.8418,598.35214,841.08093,586.36267,843.76825C561.97662,849.23419,537.0387000000001,852,512,852C324.22318,852,172,699.77686,172,512C172,324.22318,324.22318,172,512,172C616.05936,172,713.99854,219.621197,778.26001,300.56104C785.05408,309.11838,782.93872,321.45821,774.10095,327.88319L700.63806,381.29008C691.5462,387.89977,678.85208,385.6356,671.59518,377.05145Z" fill="#FFFFFF"/>
+          <path d="M669.4979075,813.000490234375C676.2214675,811.014650234375,681.5953175,805.923160234375,683.9665575,799.286800234375L716.0007975,654.500030234375L853.1441675,617.613100234375C861.6915875,614.177540234375,867.1944275000001,605.744170234375,866.9395775,596.467636234375C866.6846875,587.191070234375,860.7259875,579.0280152343751,852.0009474999999,575.9995572343751L537.1583325,497.616428374375C528.6624225,495.038715334375,519.4831915,497.876743334375,513.9221563,504.800571434375C508.36112118,511.724399234375,507.5200872,521.362140234375,511.793128,529.197544234375L644.1202575,802.4240402343751C648.2439575,810.1608902343751,656.4599575,814.786380234375,665.1483875,814.263950234375L669.4979075,813.000490234375Z" fill="#FFFFFF"/>
+          <path d="M513.921875,504.800573334375L716.000515,654.500030234375L853.1438949999999,617.613100234375C861.691315,614.177540234375,867.194155,605.744170234375,866.939305,596.467636234375C866.684415,587.191070234375,860.7257050000001,579.0280152343751,852.000675,575.9995572343751L537.158051,497.616430224375C528.662141,495.038717234375,519.4829102,497.876745234375,513.921875,504.800573334375Z" fill="#09A5F9" fill-opacity="0.17"/>
+        </svg>
+        <span class="logo-text">Glintdesk</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#use-cases">Use Cases</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#download" class="nav-download-btn">Download</a></li>
+      </ul>
+      <button class="mobile-menu-btn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <ul class="mobile-menu-links">
+      <li><a href="#features" class="mobile-nav-link">Features</a></li>
+      <li><a href="#use-cases" class="mobile-nav-link">Use Cases</a></li>
+      <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+      <li><a href="#download" class="mobile-nav-link mobile-download-btn">Download</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-badge fade-in">Public Beta</div>
+    <h1 class="hero-title fade-in delay-1">Control Your PC<br/>From Anywhere</h1>
+    <p class="hero-subtitle fade-in delay-2">Work remotely, play games on the go, or help your family with tech issues. One app does it all.</p>
+
+    <div class="hero-downloads fade-in delay-3" id="download">
+      <div class="download-row">
+        <a href="/downloads/glintdesk.apk" class="download-btn download-btn-primary">
+          <svg class="download-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-1.39-.59-2.94-.92-4.47-.92s-3.08.33-4.47.92L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25S6.31 12.75 7 12.75s1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
+          </svg>
+          <div class="download-text">
+            <div class="download-platform">Android</div>
+            <div class="download-version">Download APK</div>
+          </div>
+        </a>
+        <a href="/downloads/glintdesk-setup.exe" class="download-btn">
+          <svg class="download-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3,12V6.75L9,5.43V11.91L3,12M20,3V11.75L10,11.9V5.21L20,3M3,13L9,13.09V19.9L3,18.75V13M20,13.25V22L10,20.09V13.1L20,13.25Z"/>
+          </svg>
+          <div class="download-text">
+            <div class="download-platform">Windows</div>
+            <div class="download-version">Download Installer</div>
+          </div>
+        </a>
+      </div>
+      <p class="download-note">Requires Android 8+ and Windows 10+</p>
+    </div>
+  </section>
+
+  <!-- Product Showcase -->
+  <section class="showcase">
+    <div class="showcase-header">
+      <h2 class="showcase-title">See It in Action</h2>
+      <p class="showcase-subtitle">Clean, intuitive interface on both desktop and mobile</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-item showcase-item-pc">
+        <img src="/images/screenshot-pc.png" alt="Glintdesk Windows app - Device management interface" loading="lazy"/>
+        <span class="showcase-label">Windows Host</span>
+      </div>
+      <div class="showcase-item showcase-item-mobile">
+        <img src="/images/screenshot-mobile.png" alt="Glintdesk Android app - Device list and connection" loading="lazy"/>
+        <span class="showcase-label">Android Controller</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="section-header">
+      <h2 class="section-title">Why Glintdesk?</h2>
+      <p class="section-subtitle">We focus on delivering a smooth, secure, and simple remote control experience.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Ultra-Low Latency</h3>
+        <p class="feature-description">Average 5ms latency on local networks. Our optimized protocol makes remote control feel like you're sitting right at your desk.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">End-to-End Encryption</h3>
+        <p class="feature-description">AES-256 encryption protects all your data. We never store session content — your privacy comes first.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Touch Optimized</h3>
+        <p class="feature-description">Designed for mobile from the ground up. Intuitive gestures, virtual keyboard, mouse, and gamepad controls built in.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Works Everywhere</h3>
+        <p class="feature-description">LAN direct connect, P2P traversal, or relay — we automatically find the best connection method for your network.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="11" x2="10" y2="11"/>
+            <line x1="8" y1="9" x2="8" y2="13"/>
+            <circle cx="15" cy="12" r="1"/>
+            <circle cx="18" cy="10" r="1"/>
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Game Streaming</h3>
+        <p class="feature-description">Stream at 1080p 60fps with Xbox/PlayStation controller support. Take your PC gaming library anywhere.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Free to Start</h3>
+        <p class="feature-description">Get started at no cost. Core features are free with no time limits. Premium features available for power users.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases Section -->
+  <section class="section" id="use-cases">
+    <div class="section-header">
+      <h2 class="section-title">Built for Every Scenario</h2>
+      <p class="section-subtitle">Whether it's work or play, Glintdesk has you covered.</p>
+    </div>
+
+    <div class="use-cases">
+      <div class="use-case-card">
+        <div class="use-case-label">For Work</div>
+        <h3 class="use-case-title">Your Office,<br/>In Your Pocket</h3>
+        <p class="use-case-description">Handle urgent tasks on the go. Access professional software on your phone — document editing, code debugging, video calls, all seamless.</p>
+        <ul class="use-case-features">
+          <li>Use Excel, PowerPoint, Photoshop remotely</li>
+          <li>Access your dev environment anytime</li>
+          <li>Run Windows software on any device</li>
+        </ul>
+      </div>
+
+      <div class="use-case-card">
+        <div class="use-case-label">For Gaming</div>
+        <h3 class="use-case-title">PC Games,<br/>Mobile Freedom</h3>
+        <p class="use-case-description">Carry your entire game library with you. Play Steam titles from bed, or grind during your commute.</p>
+        <ul class="use-case-features">
+          <li>Stream at 1080p 60fps</li>
+          <li>Full Xbox/PlayStation controller support</li>
+          <li>Just 5-15ms latency on 5GHz WiFi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Get Started in 3 Steps</h2>
+      <p class="section-subtitle">No technical knowledge required. Set up in just a few minutes.</p>
+    </div>
+
+    <div class="steps-container">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3 class="step-title">Download</h3>
+        <p class="step-description">Install Glintdesk on both your phone and PC. Available for Android and Windows.</p>
+      </div>
+
+      <div class="step-arrow">→</div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3 class="step-title">Sign In & Pair</h3>
+        <p class="step-description">Log in with the same account on both devices. They'll discover each other automatically.</p>
+      </div>
+
+      <div class="step-arrow">→</div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3 class="step-title">Connect</h3>
+        <p class="step-description">Tap any online device to start controlling. Enjoy smooth, low-latency remote access.</p>
+      </div>
+    </div>
+
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="spec-label">Latency</div>
+        <div class="spec-value">5-15ms LAN</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Connection</div>
+        <div class="spec-value">LAN / P2P / Relay</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Encryption</div>
+        <div class="spec-value">AES-256</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Max Quality</div>
+        <div class="spec-value">4K @ 60fps</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Common questions about Glintdesk</p>
+    </div>
+
+    <div class="faq-container">
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>How do I connect my phone to my PC?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="faq-answer">
+          Install Glintdesk on both devices and sign in with the same account. Your devices will automatically appear in each other's device list. Tap the PC you want to control to connect — no manual IP configuration needed.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>Do I need to be on the same WiFi network?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="faq-answer">
+          No! Same-network connections are fastest (5-15ms latency), but Glintdesk also works across different networks. The app automatically selects the best connection method: LAN direct, P2P traversal, or server relay.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>Is it free to use?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="faq-answer">
+          Yes. Core features are free to use with no time limits. We also offer premium features for power users who need advanced capabilities.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>Is the connection secure?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="faq-answer">
+          Absolutely. All connections use AES-256 end-to-end encryption. Data is encrypted directly between your devices — our servers cannot decrypt or view any content. We also never store your session recordings.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>What are the system requirements?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="faq-answer">
+          <strong>Mobile:</strong> Android 8 or later<br/>
+          <strong>Desktop:</strong> Windows 10 or 11<br/>
+          <strong>Network:</strong> Host PC should have at least 5 Mbps upload bandwidth for smooth streaming
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>Can I use it for gaming?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="faq-answer">
+          Yes! Glintdesk is optimized for gaming with latency as low as 5-15ms on 5GHz WiFi. It supports virtual gamepad controls and works with Xbox and PlayStation controllers connected to your phone. Great for strategy, RPG, simulation games, and even some action titles.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>How is this different from TeamViewer or AnyDesk?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="faq-answer">
+          Glintdesk is purpose-built for mobile-to-PC control with deep optimization for touch interfaces and game streaming. We offer lower latency through intelligent P2P connections, a better mobile experience, and it's completely free without commercial use restrictions.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>What if I need help?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 8l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="faq-answer">
+          Open the Glintdesk Android app, go to <strong>Me → Support</strong>, and submit a feedback form. You can also <a href="/support">submit a ticket on our website</a>. We'll get back to you as soon as possible.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg class="footer-logo-icon" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient x1="0" y1="0" x2="1" y2="1" id="footer-logo-gradient">
+                <stop offset="0%" stop-color="#097EF9"/>
+                <stop offset="100%" stop-color="#09A5F9"/>
+              </linearGradient>
+            </defs>
+            <rect width="1024" height="1024" rx="200" fill="url(#footer-logo-gradient)"/>
+            <path d="M671.59518,377.05145C632.11682,330.35262,573.8360299999999,303,512,303C396.57248000000004,303,303,396.57248000000004,303,512C303,627.42752,396.57248000000004,721,512,721C520.06476,721,528.11841,720.5332,536.12073,719.60345C545.15543,718.55377,554.13013,722.97784,558.05029,731.18518L598.92191,816.75464C604.21759,827.8418,598.35214,841.08093,586.36267,843.76825C561.97662,849.23419,537.0387000000001,852,512,852C324.22318,852,172,699.77686,172,512C172,324.22318,324.22318,172,512,172C616.05936,172,713.99854,219.621197,778.26001,300.56104C785.05408,309.11838,782.93872,321.45821,774.10095,327.88319L700.63806,381.29008C691.5462,387.89977,678.85208,385.6356,671.59518,377.05145Z" fill="#FFFFFF"/>
+            <path d="M669.4979075,813.000490234375C676.2214675,811.014650234375,681.5953175,805.923160234375,683.9665575,799.286800234375L716.0007975,654.500030234375L853.1441675,617.613100234375C861.6915875,614.177540234375,867.1944275000001,605.744170234375,866.9395775,596.467636234375C866.6846875,587.191070234375,860.7259875,579.0280152343751,852.0009474999999,575.9995572343751L537.1583325,497.616428374375C528.6624225,495.038715334375,519.4831915,497.876743334375,513.9221563,504.800571434375C508.36112118,511.724399234375,507.5200872,521.362140234375,511.793128,529.197544234375L644.1202575,802.4240402343751C648.2439575,810.1608902343751,656.4599575,814.786380234375,665.1483875,814.263950234375L669.4979075,813.000490234375Z" fill="#FFFFFF"/>
+            <path d="M513.921875,504.800573334375L716.000515,654.500030234375L853.1438949999999,617.613100234375C861.691315,614.177540234375,867.194155,605.744170234375,866.939305,596.467636234375C866.684415,587.191070234375,860.7257050000001,579.0280152343751,852.000675,575.9995572343751L537.158051,497.616430224375C528.662141,495.038717234375,519.4829102,497.876745234375,513.921875,504.800573334375Z" fill="#09A5F9" fill-opacity="0.17"/>
+          </svg>
+          <span class="footer-logo-text">Glintdesk</span>
+        </div>
+        <p class="footer-tagline">Control your PC from anywhere.</p>
+        <div class="footer-company">
+          <strong>Towardway Intelligence Computing</strong><br/><br/>
+          ROOM 1213, 12/F TOWER A,<br/>
+          HUNGHOM COMMERCIAL CENTRE,<br/>
+          39 MA TAU WAI ROAD, HUNG HOM,<br/>
+          HONG KONG
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#use-cases">Use Cases</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="/support">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        &copy; <span id="copyright-year">2025</span> Towardway Intelligence Computing. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic copyright year
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 64;
+          const targetPosition = target.offsetTop - offset;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // FAQ accessibility
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('summary').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          item.open = !item.open;
+        }
+      });
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileMenu() {
+      mobileMenu.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileMenu);
+    mobileMenuClose.addEventListener('click', closeMobileMenu);
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        closeMobileMenu();
+      });
+    });
+
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+        closeMobileMenu();
+      }
+    });
+
+    // Showcase slide-in animation
+    const showcaseItems = document.querySelectorAll('.showcase-item');
+    const showcaseObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          showcaseObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    showcaseItems.forEach(item => showcaseObserver.observe(item));
+  </script>
+>>>>>>> origin/test
+</body>
+</html>
